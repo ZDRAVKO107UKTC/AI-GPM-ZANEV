@@ -1,0 +1,42 @@
+{
+  "home": {
+    "title": "Welcome to KinderGarden!",
+    "description": "We invite you to enroll your child in our kindergarten.",
+    "button": "Enroll Now"
+  },
+  "services": {
+    "title": "Services",
+    "service1": {
+      "title": "Regular Classes",
+      "description": "Please contact us for more information."
+    },
+    "service2": {
+      "title": "Individual Education",
+      "description": "Please contact us for more information."
+    }
+  },
+  "gallery": {
+    "title": "Gallery"
+  },
+  "blog": {
+    "title": "Blog",
+    "post": {
+      "title": "Название на поста",
+      "content": "Съдържание на поста",
+      "author": "Име на автора",
+      "date": "Дата на публикация"
+    }
+  },
+  "contact": {
+    "title": "Contact Us",
+    "form": {
+      "name": "Name",
+      "email": "Email",
+      "message": "Message",
+      "submit": "Submit"
+    }
+  },
+  "error": {
+    "invalid_data": "Please check the entered data."
+  }
+}

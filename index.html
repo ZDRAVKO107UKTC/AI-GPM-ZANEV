@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Дипломна Софтуерна Компания · 50 агента</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#0c0e15; --panel:#151924; --panel-2:#1b2030; --border:#272d3d; --border-2:#323a4d;
+    --text:#e9e7e1; --muted:#888fa1; --faint:#5a6072;
+    --amber:#ffb24a; --cyan:#43d9cf; --green:#5fd97a; --red:#ff6b6b;
+    --display:'Space Grotesk',sans-serif; --body:'Inter',sans-serif; --mono:'JetBrains Mono',monospace;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{
+    background:radial-gradient(1300px 700px at 85% -15%, #181d2c 0%, var(--bg) 55%);
+    color:var(--text);font-family:var(--body);line-height:1.5;min-height:100vh;padding:26px 20px 70px;
+  }
+  .wrap{max-width:1180px;margin:0 auto}
+
+  header{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+  .brand{display:flex;align-items:center;gap:14px}
+  .logo{width:48px;height:48px;border-radius:13px;display:grid;place-items:center;font-size:24px;
+    background:linear-gradient(150deg,#2b2233,#181c28);border:1px solid var(--border);box-shadow:0 0 26px rgba(255,178,74,.12)}
+  .brand h1{font-family:var(--display);font-size:22px;margin:0;letter-spacing:-.01em}
+  .brand p{margin:0;color:var(--muted);font-size:13px}
+  .status{display:flex;align-items:center;gap:9px;font-family:var(--mono);font-size:12.5px;
+    background:var(--panel);border:1px solid var(--border);padding:8px 13px;border-radius:10px}
+  .dot{width:9px;height:9px;border-radius:50%;background:var(--faint)}
+  .dot.ok{background:var(--green);box-shadow:0 0 10px var(--green)} .dot.bad{background:var(--red);box-shadow:0 0 10px var(--red)}
+
+  .brief{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:20px;margin-bottom:18px}
+  .brief label{display:block;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 7px}
+  .brief input,.brief textarea{width:100%;background:var(--bg);border:1px solid var(--border);border-radius:10px;
+    color:var(--text);font-family:var(--body);font-size:15px;padding:12px 14px;resize:vertical;transition:border-color .15s,box-shadow .15s}
+  .brief input:focus,.brief textarea:focus{outline:none;border-color:var(--amber);box-shadow:0 0 0 3px rgba(255,178,74,.14)}
+  .brief textarea{min-height:70px}
+  .field{margin-bottom:14px}
+  .row{display:flex;gap:14px;align-items:flex-end;flex-wrap:wrap}.row .grow{flex:1 1 320px}
+  .brief select{width:100%;background:var(--bg);border:1px solid var(--border);border-radius:10px;
+    color:var(--text);font-family:var(--body);font-size:14px;padding:11px 12px}
+  .brief select:focus{outline:none;border-color:var(--amber);box-shadow:0 0 0 3px rgba(255,178,74,.14)}
+  details.adv{padding:0;margin-bottom:18px}
+  details.adv>summary{cursor:pointer;padding:15px 20px;font-family:var(--display);font-weight:600;
+    font-size:14px;color:var(--amber);list-style:none;display:flex;align-items:center;gap:8px}
+  details.adv>summary::-webkit-details-marker{display:none}
+  details.adv .adv-body{padding:0 20px 20px}
+  .adv-sub{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:18px 0 10px}
+  .mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+  .mgrid .field{margin:0}
+  .mgrid label{display:flex;align-items:center;gap:6px;font-size:12px;text-transform:none;letter-spacing:0;
+    color:var(--text);margin-bottom:6px}
+  .mgrid label .em{font-size:14px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{display:flex;align-items:center;gap:7px;background:var(--bg);border:1px solid var(--border);
+    border-radius:9px;padding:8px 12px;font-family:var(--mono);font-size:12.5px;cursor:pointer}
+  .chip input{accent-color:var(--amber);margin:0}
+  .ml{font-family:var(--mono);font-size:10px;color:var(--faint);margin-top:6px;
+    overflow:hidden;white-space:nowrap;text-overflow:ellipsis;height:13px}
+  .ml b{color:var(--cyan);font-weight:500}
+  button.run{font-family:var(--display);font-weight:600;font-size:15px;cursor:pointer;
+    background:linear-gradient(180deg,#ffc064,#f59e1c);color:#221603;border:none;padding:13px 22px;border-radius:11px;
+    white-space:nowrap;transition:transform .08s,filter .15s,opacity .15s}
+  button.run:hover{filter:brightness(1.05)} button.run:active{transform:translateY(1px)}
+  button.run:disabled{opacity:.5;cursor:not-allowed;filter:grayscale(.4)}
+
+  /* command bar */
+  .cmd{display:flex;align-items:center;gap:16px;flex-wrap:wrap;background:var(--panel);border:1px solid var(--border);
+    border-radius:13px;padding:13px 18px;margin-bottom:18px}
+  .phase{font-family:var(--mono);font-size:12.5px;color:var(--cyan);display:flex;align-items:center;gap:8px}
+  .phase i{width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 9px var(--cyan);animation:blink 1s infinite}
+  .progress{flex:1 1 240px;min-width:180px}
+  .bar{height:8px;background:var(--bg);border:1px solid var(--border);border-radius:20px;overflow:hidden}
+  .bar > span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--amber),var(--green));transition:width .4s ease}
+  .ptext{font-family:var(--mono);font-size:12px;color:var(--muted);margin-top:5px}
+  .parallel{font-family:var(--mono);font-size:12px;color:var(--faint)}
+  @keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+
+  /* departments */
+  .dept{margin-bottom:16px;background:var(--panel);border:1px solid var(--border);border-radius:14px;overflow:hidden}
+  .dept-head{display:flex;align-items:center;gap:11px;padding:12px 16px;border-bottom:1px solid var(--border);
+    background:linear-gradient(180deg,#171c28,#141823)}
+  .dept-head .em{font-size:18px}
+  .dept-head .nm{font-family:var(--display);font-weight:600;font-size:15px}
+  .dept-head .ct{margin-left:auto;font-family:var(--mono);font-size:11.5px;color:var(--muted)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;padding:14px 16px}
+  .card{position:relative;background:var(--bg);border:1px solid var(--border);border-radius:11px;padding:11px 12px;
+    cursor:pointer;transition:border-color .2s,box-shadow .2s,transform .2s}
+  .card:hover{border-color:var(--border-2)}
+  .card .top{display:flex;align-items:center;gap:9px}
+  .av{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;font-family:var(--display);font-weight:700;
+    font-size:13px;color:#0c0e15;background:var(--dc,#43d9cf);flex:none}
+  .card .nm{font-weight:600;font-size:13px;line-height:1.15}
+  .card .rl{color:var(--muted);font-size:11px;line-height:1.2}
+  .card .tail{font-family:var(--mono);font-size:10.5px;color:var(--faint);margin-top:8px;height:14px;
+    overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+  .led{position:absolute;top:11px;right:11px;width:8px;height:8px;border-radius:50%;background:var(--faint)}
+  .card.working{border-color:var(--dc);box-shadow:0 0 0 1px var(--dc),0 6px 22px rgba(0,0,0,.3);transform:translateY(-2px)}
+  .card.working .led{background:var(--dc);box-shadow:0 0 9px var(--dc);animation:blink .9s infinite}
+  .card.working .av{box-shadow:0 0 0 3px color-mix(in srgb, var(--dc) 35%, transparent)}
+  .card.done{border-color:rgba(95,217,122,.35)}
+  .card.done .led{background:var(--green)} .card.done .tail{color:#7d869a}
+  .card.error{border-color:rgba(255,107,107,.45)} .card.error .led{background:var(--red)}
+
+  /* feed */
+  .feed{background:#0a0c12;border:1px solid var(--border);border-radius:13px;overflow:hidden;margin-top:6px}
+  .feed-head{padding:10px 15px;border-bottom:1px solid var(--border);font-family:var(--mono);font-size:12px;color:var(--muted);
+    background:linear-gradient(180deg,#11141d,#0d0f16)}
+  .feed-body{font-family:var(--mono);font-size:12px;line-height:1.7;padding:12px 16px;max-height:200px;overflow-y:auto}
+  .feed-body div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .f-done{color:#aeb6c8} .f-sys{color:var(--faint);font-style:italic} .f-warn{color:var(--amber)} .f-err{color:var(--red)}
+  .f-done b{color:var(--green)}
+  .feed-body::-webkit-scrollbar{width:9px}.feed-body::-webkit-scrollbar-thumb{background:#222838;border-radius:8px}
+
+  /* result */
+  .result{margin-top:20px;background:var(--panel);border:1px solid rgba(95,217,122,.35);border-radius:16px;padding:22px;display:none}
+  .result.show{display:block;animation:rise .4s ease}
+  @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1}}
+  .result h2{font-family:var(--display);margin:0 0 4px;font-size:19px}
+  .result p{color:var(--muted);margin:0 0 14px;font-size:14px}
+  .tree{font-family:var(--mono);font-size:12px;color:#c2c8d6;background:var(--bg);border:1px solid var(--border);
+    border-radius:10px;padding:14px 16px;max-height:260px;overflow:auto;margin-bottom:16px;white-space:pre}
+  .tree b{color:var(--green)}
+  a.dl{display:inline-flex;align-items:center;gap:9px;text-decoration:none;font-family:var(--display);font-weight:600;
+    background:linear-gradient(180deg,#6fe98a,#43c266);color:#06210e;padding:12px 20px;border-radius:11px}
+
+  /* modal */
+  .overlay{position:fixed;inset:0;background:rgba(6,8,13,.72);display:none;align-items:center;justify-content:center;padding:24px;z-index:50}
+  .overlay.show{display:flex}
+  .modal{background:var(--panel);border:1px solid var(--border-2);border-radius:16px;max-width:760px;width:100%;
+    max-height:82vh;display:flex;flex-direction:column;overflow:hidden}
+  .modal-head{display:flex;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid var(--border)}
+  .modal-head .nm{font-family:var(--display);font-weight:600;font-size:16px}
+  .modal-head .rl{color:var(--muted);font-size:12.5px}
+  .modal-head .x{margin-left:auto;cursor:pointer;color:var(--muted);font-size:22px;line-height:1;background:none;border:none}
+  .modal-body{padding:18px 20px;overflow:auto;font-family:var(--mono);font-size:12.5px;line-height:1.65;
+    white-space:pre-wrap;word-break:break-word;color:#cdd3e0}
+
+  .hint{color:var(--faint);font-size:12.5px;font-family:var(--mono);margin-top:16px;text-align:center}
+  @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <div class="logo">⌬</div>
+      <div>
+        <h1>Дипломна Софтуерна Компания</h1>
+        <p id="subtitle">AI агенти · отдели · локални модели през Ollama</p>
+      </div>
+    </div>
+    <div class="status"><span class="dot" id="dot"></span><span id="statusText">проверка…</span></div>
+  </header>
+
+  <div class="brief">
+    <div class="field">
+      <label for="topic">Тема на дипломната работа</label>
+      <input id="topic" placeholder="напр. Система за управление на студентски стажове" />
+    </div>
+    <div class="row">
+      <div class="grow">
+        <label for="req">Изисквания (по желание)</label>
+        <textarea id="req" placeholder="напр. регистрация, профили на фирми и студенти, обяви, кандидатстване, админ панел"></textarea>
+      </div>
+      <button class="run" id="run">▶ Стартирай компанията</button>
+    </div>
+  </div>
+
+  <details class="brief adv" id="advanced">
+    <summary>⚙️ Модели и режими <span style="color:var(--faint);font-weight:400;font-size:12px">(по желание — различен LLM за всеки отдел, ансамбъл, итеративно подобрение)</span></summary>
+    <div class="adv-body">
+      <div class="row" style="align-items:flex-end">
+        <div class="field grow" style="flex:1 1 320px;margin:0">
+          <label for="defaultModel">Модел по подразбиране (за всички агенти)</label>
+          <select id="defaultModel"></select>
+        </div>
+        <button type="button" class="run" id="wild" style="background:linear-gradient(180deg,#ff7e5f,#ff4d6d);color:#fff">🔥 Wild пресет</button>
+      </div>
+      <div class="ptext" id="wildNote" style="margin-top:10px"></div>
+
+      <div class="adv-sub">Различен модел по отдел — „авто" = най-силният инсталиран за отдела</div>
+      <div class="mgrid" id="deptModels"></div>
+
+      <div class="adv-sub">Ансамбъл режим — избери 2+ модела (лийдовете ги ползват, съдия слива)</div>
+      <div class="chips" id="ensembleModels"></div>
+
+      <div class="row" style="margin-top:16px">
+        <div class="field grow" style="flex:1 1 200px">
+          <label for="judgeModel">Съдия (слива ансамбъла)</label>
+          <select id="judgeModel"></select>
+        </div>
+        <div class="field grow" style="flex:1 1 200px">
+          <label for="reviewModel">Рецензент (ревюта)</label>
+          <select id="reviewModel"></select>
+        </div>
+        <div class="field" style="flex:0 0 150px">
+          <label for="refineRounds">Кръгове подобрение</label>
+          <input type="number" id="refineRounds" min="0" max="3" step="1" />
+        </div>
+      </div>
+    </div>
+  </details>
+
+  <div class="cmd">
+    <div class="phase" id="phase" style="display:none"><i></i><span id="phaseName">—</span></div>
+    <div class="progress">
+      <div class="bar"><span id="barFill"></span></div>
+      <div class="ptext" id="ptext">0 / 0 агента готови</div>
+    </div>
+    <div class="parallel" id="parallel"></div>
+  </div>
+
+  <div id="board"></div>
+
+  <div class="feed">
+    <div class="feed-head">журнал на компанията</div>
+    <div class="feed-body" id="feed"><div class="f-sys">Опиши темата отгоре и стартирай. 40-те агента работят по отдели и фази.</div></div>
+  </div>
+
+  <div class="result" id="result">
+    <h2>✅ Проектът е готов</h2>
+    <p id="resText">Компанията завърши уебсайта и документацията.</p>
+    <div class="tree" id="tree"></div>
+    <a class="dl" id="download" href="#">⤓ Свали целия проект (.zip)</a>
+  </div>
+
+  <div class="hint" id="hint"></div>
+</div>
+
+<div class="overlay" id="overlay">
+  <div class="modal">
+    <div class="modal-head">
+      <div><div class="nm" id="mNm"></div><div class="rl" id="mRl"></div></div>
+      <button class="x" id="mClose">×</button>
+    </div>
+    <div class="modal-body" id="mBody"></div>
+  </div>
+</div>
+
+<script>
+const DEPT_COLOR = {
+  "Ръководство":"#ffb24a","Продукт":"#b794ff","Дизайн":"#ff8aa6","Frontend":"#43d9cf",
+  "Backend":"#7aa2ff","База данни":"#5fd97a","QA":"#ffd166","Сигурност":"#ff9e7d",
+  "DevOps":"#64d2ff","Локализация":"#7fe0c0","Производителност":"#ffe066",
+  "Маркетинг":"#ff9ed8","Анализ на данни":"#8ad1ff","Право":"#c4b5a0",
+  "Документация":"#f78c6b","Релийз":"#9fe870"
+};
+let HEALTH=null, AGENTS={}, total=0, done=0;
+const $=id=>document.getElementById(id);
+
+async function boot(){
+  try{
+    const h=await(await fetch("/api/health")).json(); HEALTH=h; total=h.total;
+    $("subtitle").textContent=h.total+" AI агента · "+(h.total_depts||"")+" отдела · локални модели през Ollama";
+    $("parallel").textContent="паралелно: "+h.max_parallel+" · модел: "+h.model;
+    if(h.ollama){
+      $("dot").className="dot ok";
+      $("statusText").textContent="Ollama · "+h.model+(h.model_installed?"":" (не е изтеглен!)");
+      if(!h.model_installed) $("hint").textContent="Изтегли модела: ollama pull "+h.model;
+    }else{ $("dot").className="dot bad"; $("statusText").textContent="Ollama офлайн";
+      $("hint").textContent=h.message||"Стартирай 'ollama serve' и презареди."; }
+    renderBoard(h.departments);
+    buildModelControls(h);
+    $("ptext").textContent="0 / "+total+" агента готови";
+  }catch(e){ $("dot").className="dot bad"; $("statusText").textContent="Сървърът не отговаря"; }
+}
+
+// --- контроли за избор на модели ---
+function modelList(h){
+  // наличните в Ollama; ако няма (офлайн) — поне конфигурирания по подразбиране
+  const set=new Set(h.models||[]); if(h.model) set.add(h.model);
+  return [...set].filter(Boolean);
+}
+function fillSelect(sel,models,placeholder,selected){
+  sel.innerHTML="";
+  const o0=document.createElement("option"); o0.value=""; o0.textContent=placeholder; sel.appendChild(o0);
+  models.forEach(m=>{ const o=document.createElement("option"); o.value=m; o.textContent=m;
+    if(m===selected)o.selected=true; sel.appendChild(o); });
+}
+// мач на инсталиран модел спрямо списък с предпочитания (като сървъра)
+function pickInstalled(candidates, installed){
+  if(!candidates||!candidates.length||!installed||!installed.length) return null;
+  for(const c of candidates){ if(installed.includes(c)) return c; }          // точен таг
+  for(const c of candidates){ const base=c.split(":")[0];
+    for(const m of installed){ if(m.split(":")[0]===base) return m; } }       // семейство
+  return null;
+}
+
+function buildModelControls(h){
+  const models=modelList(h);
+  const inst=h.models||[];
+  fillSelect($("defaultModel"),models,"("+h.model+" — по подразбиране)",h.model);
+  const judgeAuto=pickInstalled(h.suggested_judge,inst);
+  fillSelect($("judgeModel"),models,"("+(judgeAuto||h.judge_model||h.model)+")",h.judge_model);
+  fillSelect($("reviewModel"),models,"("+(h.review_model||h.model)+")",h.review_model);
+  $("refineRounds").value = (h.refine_rounds!=null? h.refine_rounds : 1);
+
+  // по отдел — placeholder-ът показва кой модел ще се ползва автоматично
+  const dm=$("deptModels"); dm.innerHTML="";
+  (h.departments||[]).forEach(d=>{
+    const pre=(h.dept_models||{})[d.name]||"";
+    const auto = h.auto_best ? pickInstalled((h.suggested_dept_models||{})[d.name], inst) : null;
+    const ph = auto ? ("авто: "+auto) : ("по подразбиране: "+h.model);
+    const f=document.createElement("div"); f.className="field";
+    const sel=document.createElement("select"); sel.dataset.deptModel=d.name;
+    f.innerHTML='<label><span class="em">'+d.emoji+'</span>'+d.name+'</label>';
+    f.appendChild(sel); dm.appendChild(sel.parentNode);
+    fillSelect(sel,models,"("+ph+")",pre);
+  });
+
+  // ансамбъл чипове
+  const ec=$("ensembleModels"); ec.innerHTML="";
+  const preEns=new Set(h.ensemble_models||[]);
+  if(!models.length){ ec.innerHTML='<span style="color:var(--faint);font-size:12px">няма налични модели</span>'; }
+  models.forEach(m=>{
+    const lab=document.createElement("label"); lab.className="chip";
+    lab.innerHTML='<input type="checkbox" value="'+m+'"'+(preEns.has(m)?" checked":"")+'>'+m;
+    ec.appendChild(lab);
+  });
+
+  // брояч колко от препоръчаните модели реално са налични
+  const wanted=new Set(); Object.values(h.suggested_dept_models||{}).forEach(l=>(l||[]).forEach(m=>wanted.add(m.split(":")[0])));
+  const have=[...wanted].filter(b=>inst.some(m=>m.split(":")[0]===b)).length;
+  $("wildNote").innerHTML = h.auto_best
+    ? "🔥 Wild е <b>включен</b>: всеки отдел ползва най-силния си инсталиран модел. Налични са "+have+"/"+wanted.size+" препоръчани семейства. Бутонът добавя ансамбъл + повече подобрения."
+    : "Wild е изключен (AUTO_BEST=0) — всички ползват "+h.model+".";
+}
+
+function applyWild(){
+  if(!HEALTH) return;
+  const inst=HEALTH.models||[];
+  if(!inst.length){ $("wildNote").innerHTML="⚠ Няма инсталирани модели — виж pull-models.ps1 в README."; return; }
+  // 1) най-силен инсталиран модел за всеки отдел (изрично в селектите)
+  document.querySelectorAll("#deptModels select").forEach(s=>{
+    const pick=pickInstalled((HEALTH.suggested_dept_models||{})[s.dataset.deptModel], inst);
+    if(pick && [...s.options].some(o=>o.value===pick)) s.value=pick;
+  });
+  // 2) ансамбъл за кодовите лийдове — инсталираните от препоръчаните
+  const ens=new Set();
+  (HEALTH.suggested_ensemble||[]).forEach(c=>{ const p=pickInstalled([c],inst); if(p) ens.add(p); });
+  document.querySelectorAll("#ensembleModels input").forEach(c=>{ c.checked=ens.has(c.value); });
+  // 3) съдия + 2 кръга подобрение
+  const judge=pickInstalled(HEALTH.suggested_judge,inst);
+  if(judge && [...$("judgeModel").options].some(o=>o.value===judge)) $("judgeModel").value=judge;
+  $("refineRounds").value=2;
+  $("advanced").open=true;
+  $("wildNote").innerHTML="🔥 Wild пресет приложен: "+ens.size+" модела в ансамбъл, 2 кръга ревю→поправка, най-силен модел за всеки отдел.";
+}
+function collectModelOptions(){
+  const dept_models={};
+  document.querySelectorAll("#deptModels select").forEach(s=>{ if(s.value) dept_models[s.dataset.deptModel]=s.value; });
+  const ensemble_models=[...document.querySelectorAll("#ensembleModels input:checked")].map(c=>c.value);
+  const rr=parseInt($("refineRounds").value,10);
+  return {
+    default_model: $("defaultModel").value || null,
+    dept_models,
+    ensemble_models,
+    judge_model: $("judgeModel").value || null,
+    review_model: $("reviewModel").value || null,
+    refine_rounds: isNaN(rr)? null : rr,
+  };
+}
+
+function initials(name){ return (name||"?").trim()[0]||"?"; }
+
+function renderBoard(depts){
+  const board=$("board"); board.innerHTML="";
+  depts.forEach(d=>{
+    const col=DEPT_COLOR[d.name]||"#43d9cf";
+    const sec=document.createElement("div"); sec.className="dept";
+    const cards=d.members.map(m=>{
+      AGENTS[m.id]={...m,dept:d.name,color:col,state:"wait",output:""};
+      return `<div class="card" id="c-${m.id}" data-id="${m.id}" style="--dc:${col}">
+        <span class="led"></span>
+        <div class="top"><div class="av">${initials(m.name)}</div>
+          <div><div class="nm">${m.name}</div><div class="rl">${m.role}</div></div></div>
+        <div class="ml" id="ml-${m.id}"></div>
+        <div class="tail" id="t-${m.id}"></div>
+      </div>`;}).join("");
+    sec.innerHTML=`<div class="dept-head"><span class="em">${d.emoji}</span>
+      <span class="nm">${d.name}</span>
+      <span class="ct" id="ct-${cssId(d.name)}">0/${d.members.length}</span></div>
+      <div class="grid">${cards}</div>`;
+    board.appendChild(sec);
+  });
+  board.addEventListener("click",e=>{ const c=e.target.closest(".card"); if(c) openModal(c.dataset.id); });
+}
+function cssId(s){ return s.replace(/[^a-zA-Zа-яА-Я]/g,"_"); }
+
+function deptCounts(){
+  const m={};
+  Object.values(AGENTS).forEach(a=>{ m[a.dept]=m[a.dept]||{d:0,t:0}; m[a.dept].t++; if(a.state==="done"||a.state==="error")m[a.dept].d++; });
+  Object.entries(m).forEach(([d,v])=>{ const el=$("ct-"+cssId(d)); if(el)el.textContent=v.d+"/"+v.t; });
+}
+
+// modal
+function openModal(id){
+  const a=AGENTS[id]; if(!a) return;
+  $("mNm").textContent=a.name; $("mRl").textContent=a.role+" · "+a.dept+(a.model?" · "+a.model:"");
+  $("mBody").textContent = a.output || (a.state==="working" ? "Работи в момента…" : "Още не е започнал.");
+  $("overlay").classList.add("show");
+}
+$("mClose").onclick=()=>$("overlay").classList.remove("show");
+$("overlay").onclick=e=>{ if(e.target===$("overlay")) $("overlay").classList.remove("show"); };
+
+// feed
+function feed(cls,html){ const f=$("feed"); const d=document.createElement("div"); d.className=cls; d.innerHTML=html;
+  f.appendChild(d); f.scrollTop=f.scrollHeight; }
+
+function setCard(id,state){ const a=AGENTS[id]; if(!a)return; a.state=state;
+  const c=$("c-"+id); if(c){ c.classList.remove("working","done","error"); if(state==="working")c.classList.add("working");
+    if(state==="done")c.classList.add("done"); if(state==="error")c.classList.add("error"); } }
+
+function bump(){ done++; const pct=total?Math.round(done/total*100):0;
+  $("barFill").style.width=pct+"%"; $("ptext").textContent=done+" / "+total+" агента готови ("+pct+"%)"; deptCounts(); }
+
+// run
+let running=false;
+async function run(){
+  if(running) return;
+  const topic=$("topic").value.trim(); if(!topic){ $("topic").focus(); return; }
+  running=true; $("run").disabled=true; $("result").classList.remove("show"); $("hint").textContent="";
+  done=0; bump_reset(); $("feed").innerHTML="";
+  Object.keys(AGENTS).forEach(id=>{ setCard(id,"wait"); const t=$("t-"+id); if(t)t.textContent="";
+    const ml=$("ml-"+id); if(ml)ml.textContent=""; AGENTS[id].output=""; });
+  $("phase").style.display="flex";
+
+  let res;
+  try{
+    res=await fetch("/api/generate",{method:"POST",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({topic,requirements:$("req").value.trim(),...collectModelOptions()})});
+  }catch(e){ feed("f-err","✖ Грешка при свързване със сървъра."); finish(); return; }
+
+  const reader=res.body.getReader(), dec=new TextDecoder(); let buf="";
+  while(true){ const {done:fin,value}=await reader.read(); if(fin)break;
+    buf+=dec.decode(value,{stream:true}); let nl;
+    while((nl=buf.indexOf("\n"))>=0){ const raw=buf.slice(0,nl); buf=buf.slice(nl+1); if(raw.trim()) handle(JSON.parse(raw)); } }
+  finish();
+}
+function bump_reset(){ $("barFill").style.width="0%"; $("ptext").textContent="0 / "+total+" агента готови"; }
+function finish(){ running=false; $("run").disabled=false; $("phase").style.display="none"; }
+
+function handle(ev){
+  switch(ev.type){
+    case "meta": total=ev.total; break;
+    case "phase": $("phaseName").textContent="Фаза "+(ev.index+1)+"/"+HEALTH.phases.length+": "+ev.name+" ("+ev.count+" агента)";
+      feed("f-sys","▸ Фаза "+(ev.index+1)+": "+ev.name); break;
+    case "system": feed("f-sys","» "+ev.message); break;
+    case "agent_start": setCard(ev.id,"working"); break;
+    case "agent_model":{ const ml=$("ml-"+ev.id); if(ml)ml.innerHTML="LLM: <b>"+ev.model+"</b>"; const a=AGENTS[ev.id]; if(a)a.model=ev.model; break; }
+    case "info": feed("f-sys","· "+ev.message); break;
+    case "agent_tail":{ const t=$("t-"+ev.id); if(t)t.textContent=ev.text; const a=AGENTS[ev.id]; if(a)a.output=ev.text; break; }
+    case "agent_done":{ const a=AGENTS[ev.id]; if(a){a.output=ev.output||a.output;} setCard(ev.id,"done");
+      const t=$("t-"+ev.id); if(t)t.textContent=(ev.files&&ev.files.length?("✓ "+ev.files.join(", ")):"✓ "+ (ev.summary||"готово"));
+      feed("f-done",`<b>✓</b> ${a?a.name:ev.id} — ${ev.summary||""}`); bump(); break; }
+    case "agent_error":{ setCard(ev.id,"error"); const a=AGENTS[ev.id];
+      feed("f-err","✖ "+(a?a.name:ev.id)+": "+ev.message); bump(); break; }
+    case "warning": feed("f-warn","⚠ "+ev.message); break;
+    case "assembled": feed("f-done","<b>✓</b> "+ev.message); break;
+    case "done": showResult(ev); break;
+    case "error": feed("f-err","✖ "+ev.message); break;
+  }
+}
+
+function showResult(ev){
+  const lines=(ev.tree||[]).map(p=>{
+    const core=/DOCUMENTATION\.md|index\.html|app\.py|README\.md/.test(p);
+    return core?`<b>${p}</b>`:p;
+  }).join("\n");
+  $("tree").innerHTML=lines;
+  $("resText").textContent="Компанията завърши проекта — "+ev.file_count+" файла, вкл. DOCUMENTATION.md за дипломната.";
+  $("download").href=ev.download;
+  $("result").classList.add("show");
+  $("result").scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+
+$("run").addEventListener("click",run);
+$("wild").addEventListener("click",applyWild);
+boot();
+</script>
+</body>
+</html>

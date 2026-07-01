@@ -1,0 +1,63 @@
+### FILE: README.md
+
+# KinderGarden Website Project
+
+## Общо описание
+KinderGarden Website е современ и функционален уебсайт за детска градина, който предоставя информация за програмата, контакти и услуги. Уебсайта е разработен със WordPress и адаптивна тема за удобство в управление и изживяване на потребителите независимо от устройството, което ги използват.
+
+## Структура на файловете
+Проектът е организиран в следната структура:
+
+- `.github/workflows/ci.yml`: Конфигурация за непрекъснатото интегриране и тестуване.
+- `Dockerfile`: Директиви за създаване на Docker образа.
+- `PRIVACY.md` и `TERMS.md`: Политики за поверителност и условия за ползване.
+- `analytics/metrics.md`: Метрики за аналитика и мониторинг.
+- `apache-config.conf`: Конфигурация на Apache сервера.
+- `app.py`: Главен файл на приложението.
+- `backend/api-spec.md`, `backend/auth.md`, `backend/business-logic.md`, `backend/integrations.md`, `backend/validation.md`: Документация за бекенд архитектурата и функционалността.
+- `design/accessibility.md`, `design/design-system.md`, `design/ui-style.md`, `design/ux-flows.md`: Документация за дизайните на проекта.
+- `devops/deployment.md`: Инструкции за разверзване.
+- `docker-compose.yml`: Конфигурация за Docker Compose.
+- `docs/00-uvod.md`, `docs/10-teoria.md`, `docs/20-tehnicheska.md`, `docs/30-rakovodstvo.md`: Документация за проекта.
+- `frontend/components.md`, `frontend/interactivity.md`, `frontend/responsive.md`, `frontend/structure.md`, `frontend/style-guide.md`: Документация за фронтенд архитектурата и функционалността.
+- `i18n/localization-guide.md`: Груда за локализация.
+- `index.html`: Главен файл на HTML страницата.
+- `legal/gdpr-compliance.md`: Политика за GDPR съответствие.
+- `locales/bg.json`, `locales/en.json`: Мултиязични ресурси.
+- `marketing/content-strategy.md`: Стратегия за маркетинг и контент.
+- `migrations.sql`: SQL скриптове за миграции на базата данни.
+- `performance/budget.json`, `performance/strategy.md`: Документация за производителността.
+- `planning/01-vision.md`, `planning/02-plan.md`, `planning/03-architecture.md`, `planning/04-product.md`, `planning/05-analysis.md`, `planning/06-personas.md`: Документация за плануването и архитектурата.
+- `qa/functional-tests.md`, `qa/security-tests.md`, `qa/test-strategy.md`: Документация за качеството на проекта.
+- `queries.sql`: SQL скриптове за заявки.
+- `reports/analytics-queries.sql`: Скриптове за анализиране и отчети.
+- `requirements.txt`: Списък с зависимости.
+- `robots.txt`: Конфигурация на роботите.
+- `schema.sql`: Схема на базата данни.
+- `security/code-review.md`, `security/threat-model.md`: Документация за сигурността.
+- `seed.sql`: SQL скриптове за семяно с данни.
+- `sitemap.xml`: Карта на сайта.
+- `tests/test_app.py`: Тестови скриптове.
+
+## Инсталация и стартиране
+
+1. **Клонирайте репозитория**:
+   ```bash
+   git clone https://github.com/your-repo/kindergarden-website.git
+   cd kindergarden-website
+   ```
+
+2. **Инсталирайте зависимости**:
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+3. **Стартирайте приложението**:
+   ```bash
+   python app.py
+   ```
+
+## Кратко резюме
+KinderGarden Website е проект, който включва всички необходими компоненти за създаване на модерен и функционален уебсайт за детска градина. Уебсайта е разработен със WordPress и адаптивна тема, което осигурява удобство в управление и оптимално изживяване на потребителите независимо от устройството, което ги използват. Проектът е организиран в изключителна структура с документация за всички аспекти на разработката и поддръжката.
+
+### END ###
